@@ -6,7 +6,7 @@ This research folder is an evolving public notebook. [Open the styled research l
 
 This project asks how an AI product should present its recommendations so that college students can evaluate them instead of accepting them automatically. It connects human–AI interaction, product management, interface design, and software prototyping through a fictional budgeting task.
 
-**Development note:** The proposal, study materials, and prototype were prepared with AI-assisted drafting and coding at Emmanuel’s direction. They are a starting point for his review and revision, not a claim of completed independent research.
+**Review status:** These are proposals and prototypes for further review with a faculty mentor. No participant study has been conducted and no research findings are claimed.
 
 ## Start here
 
@@ -17,3 +17,4 @@ This project asks how an AI product should present its recommendations so that c
 - [AI + drug discovery research brief](drug-discovery.md) — a scoped proposal for public-data benchmarking and uncertainty-aware compound prioritization
 
 The interface and scenarios are research materials, not financial advice. The study has **not** been run. No participant data or findings are claimed. Any recruitment or data collection requires instructor review and Elon University IRB determination/approval first.
+

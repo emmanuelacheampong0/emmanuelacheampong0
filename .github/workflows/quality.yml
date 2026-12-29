@@ -19,9 +19,29 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Test Roshambo
         run: python -m unittest discover -s games/roshambo -p 'test_*.py'
       - name: Test Neddle
         run: python -m unittest discover -s games/neddle -p 'test_*.py'
       - name: Check static demo pages and local links
         run: python scripts/check_html.py
+
+      - name: Check standalone Games Lab pages
+        run: python games/scripts/check_project.py
+      - name: Test browser game rules
+        run: node --test games/scripts/browser_rules.test.cjs
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python games/scripts/browser_smoke.py

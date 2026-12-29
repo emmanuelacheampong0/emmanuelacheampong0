@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080c17" />
   <meta name="description" content="Play Neddle, a little word puzzle by Emmanuel Acheampong. Pick a word length, solve the clues, and play again." />
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Neddle — Emmanuel Acheampong</title>
   <style>
     :root{--paper:#f6f3ec;--card:#fffdf7;--ink:#1d2821;--muted:#68736b;--line:#dfe3da;--pine:#275845;--coral:#e87556;--green:#618b64;--gold:#dfad4f;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,7 +14,7 @@
     @media(max-width:450px){.key{height:42px;min-width:25px;padding:0 5px}.key.wide{min-width:44px}.key-row{gap:4px}.board{width:min(340px,100%)}footer{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   
-:root{--night:#080c17;--panel:#111a2d;--cream:#fff6df;--yellow:#f6d52e;--sky:#168fe0;--coral:#ef5960;--teal:#37b88c;--violet:#a978e8;--sans:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;--serif:'Righteous',Georgia,serif}
+:root{--night:#080c17;--panel:#111a2d;--cream:#fff6df;--yellow:#f6d52e;--sky:#168fe0;--coral:#ef5960;--teal:#37b88c;--violet:#a978e8;--sans:ui-sans-serif,system-ui,sans-serif;--serif:Georgia,serif}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--night)}
 body{min-height:100vh;background:var(--night);color:var(--cream);font-family:var(--sans);background-image:radial-gradient(1px 1px at 8% 11%,#fff9 0 1px,transparent 1.7px),radial-gradient(1px 1px at 73% 21%,#f6d52eaa 0 1px,transparent 1.8px),radial-gradient(1.4px 1.4px at 38% 78%,#c9b7ff99 0 1px,transparent 1.8px),radial-gradient(1px 1px at 90% 64%,#fff9 0 1px,transparent 1.7px);background-size:300px 240px,390px 290px,450px 350px,510px 400px;overflow-x:hidden}
@@ -77,6 +76,7 @@ footer{margin-top:20px!important}
   
 main .controls{width:fit-content;max-width:100%;margin:8px auto 18px!important;gap:10px;padding:10px 12px;border:1px solid #ffffff25;border-radius:18px;background:#0b1324cc}
 
+    .board-row{display:contents}
   </style>
 </head>
 <body>
@@ -100,33 +100,35 @@ main .controls{width:fit-content;max-width:100%;margin:8px auto 18px!important;g
     </main>
     <footer><span>Browser edition · guesses stay on this device</span><a href="https://github.com/emmanuelacheampong0/emmanuelacheampong0/blob/main/games/neddle/neddle.py">View Python source ↗</a></footer>
   </div>
+  <script src="rules.js"></script>
   <script>
-    const WORDS={
-      4:["dawn","leaf","moon","star","tree","wave"],
-      5:["apple","bloom","brick","cheer","crane","dream","fresh","grape","light","ocean","plant","quiet","slate","smile","toast","train"],
-      6:["bright","coding","design","forest","friend","garden","health","impact","orange","people","planet","puzzle","wonder"],
-      7:["balance","curious","culture","explore","finance","imagine","insight","journey","rainbow","playful","product","texture"],
-      8:["building","computer","creative","friendly","kindness","learning","movement","research","sunlight"]
-    };
-    const MAX=6, MARK={correct:"🟩",present:"🟨",absent:"⬜"};
+    const WORDS=NeddleRules.WORD_LISTS;
+    const MAX=6;
+    const scoreGuess=NeddleRules.scoreGuess;
     let answer="", row=0, guess="", ended=false, history=[], SIZE=5;
     const $=id=>document.getElementById(id);
     function pickWord(){const pool=WORDS[SIZE];return pool[Math.floor(Math.random()*pool.length)];}
-    function scoreGuess(input,target){
-      const result=Array(SIZE).fill("absent"),remaining={};
-      for(let i=0;i<SIZE;i++){if(input[i]===target[i])result[i]="correct";else remaining[target[i]]=(remaining[target[i]]||0)+1;}
-      for(let i=0;i<SIZE;i++){if(result[i]==="correct")continue;if(remaining[input[i]]>0){result[i]="present";remaining[input[i]]--;}}
-      return result;
-    }
     function drawBoard(){
       const board=$("board");board.replaceChildren();board.style.setProperty("--size",SIZE);
       board.setAttribute("aria-label",MAX+" rows of "+SIZE+" letter guesses");
-      for(let r=0;r<MAX;r++)for(let c=0;c<SIZE;c++){
-        const tile=document.createElement("div");tile.className="tile";tile.setAttribute("role","gridcell");
-        tile.setAttribute("aria-label","Row "+(r+1)+", letter "+(c+1)+", empty");
-        if(history[r]){tile.textContent=history[r].guess[c];tile.classList.add(history[r].marks[c]);tile.setAttribute("aria-label",history[r].guess[c].toUpperCase()+", "+history[r].marks[c]);}
-        else if(r===row&&guess[c]){tile.textContent=guess[c];tile.classList.add("filled");tile.setAttribute("aria-label","Row "+(r+1)+", letter "+(c+1)+", "+guess[c].toUpperCase());}
-        board.append(tile);
+      board.setAttribute("aria-rowcount",MAX);board.setAttribute("aria-colcount",SIZE);
+      for(let r=0;r<MAX;r++){
+        const line=document.createElement("div");line.className="board-row";
+        line.setAttribute("role","row");line.setAttribute("aria-rowindex",r+1);
+        for(let c=0;c<SIZE;c++){
+          const tile=document.createElement("div");tile.className="tile";
+          tile.setAttribute("role","gridcell");tile.setAttribute("aria-colindex",c+1);
+          tile.setAttribute("aria-label","Guess "+(r+1)+", letter "+(c+1)+", empty");
+          if(history[r]){
+            tile.textContent=history[r].guess[c];tile.classList.add(history[r].marks[c]);
+            tile.setAttribute("aria-label",history[r].guess[c].toUpperCase()+", "+history[r].marks[c]);
+          }else if(r===row&&guess[c]){
+            tile.textContent=guess[c];tile.classList.add("filled");
+            tile.setAttribute("aria-label","Guess "+(r+1)+", letter "+(c+1)+", "+guess[c].toUpperCase());
+          }
+          line.append(tile);
+        }
+        board.append(line);
       }
     }
     function buildKeyboard(){
@@ -145,10 +147,11 @@ main .controls{width:fit-content;max-width:100%;margin:8px auto 18px!important;g
       if(ended)return;
       if(guess.length!==SIZE){setStatus("Your guess needs "+SIZE+" letters.");return;}
       const marks=scoreGuess(guess,answer);history[row]={guess,marks};updateKeys(guess,marks);
-      if(guess===answer){ended=true;drawBoard();$("playAgain").hidden=false;setStatus("Congratulations! You found the "+SIZE+"-letter word in "+(row+1)+" "+(row===0?"guess":"guesses")+"! 🎉");celebrate();return;}
+      const feedbackText=guess.toUpperCase()+": "+marks.map((mark,index)=>guess[index].toUpperCase()+" "+mark).join(", ")+". ";
+      if(guess===answer){ended=true;drawBoard();$("playAgain").hidden=false;setStatus(feedbackText+"Congratulations! You found the "+SIZE+"-letter word in "+(row+1)+" "+(row===0?"guess":"guesses")+"! 🎉");celebrate();return;}
       row++;guess="";
-      if(row===MAX){ended=true;drawBoard();$("playAgain").hidden=false;setStatus("The last guess is in. The word was "+answer.toUpperCase()+". Try another round!");return;}
-      setStatus("A new clue is ready.");drawBoard();
+      if(row===MAX){ended=true;drawBoard();$("playAgain").hidden=false;setStatus(feedbackText+"The last guess is in. The word was "+answer.toUpperCase()+". Try another round!");return;}
+      setStatus(feedbackText+"Try your next guess.");drawBoard();
     }
     function updateKeys(word,marks){
       const rank={absent:1,present:2,correct:3};
@@ -176,7 +179,14 @@ main .controls{width:fit-content;max-width:100%;margin:8px auto 18px!important;g
     $("settings").addEventListener("submit",startGame);
     $("playAgain").addEventListener("click",()=>newGame(false));
     $("clear").addEventListener("click",()=>{if(!ended){guess="";drawBoard();setStatus("Current row cleared.");}});
-    document.addEventListener("keydown",event=>{if(event.target instanceof HTMLButtonElement&&["Enter"," "].includes(event.key))return;if(event.target===$("wordLength"))return;if(event.key==="Enter"){event.preventDefault();submit();}else if(event.key==="Backspace")backspace();else if(/^[a-zA-Z]$/.test(event.key))press(event.key.toLowerCase());});
+    document.addEventListener("keydown",event=>{
+      if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
+      if(event.target instanceof HTMLElement&&(event.target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName)))return;
+      if(event.target instanceof HTMLButtonElement&&["Enter"," "].includes(event.key))return;
+      if(event.key==="Enter"){event.preventDefault();submit();}
+      else if(event.key==="Backspace"){event.preventDefault();backspace();}
+      else if(/^[a-zA-Z]$/.test(event.key))press(event.key.toLowerCase());
+    });
     newGame(false);
   </script>
 </body>
