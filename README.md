@@ -49,10 +49,10 @@ I’m drawn to the space between analytical thinking and creativity: the logic i
 <p><a href="https://github.com/emmanuelacheampong0/emmanuelacheampong0/tree/main/games/roshambo">View code &amp; build notes ↗</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/neddle/"><img src="https://raw.githubusercontent.com/emmanuelacheampong0/emmanuelacheampong0/main/assets/motion/neddle.svg" width="100%" alt="Neddle preview — six tries, five letters. Click to play." /></a>
+<a href="https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/neddle/"><img src="https://raw.githubusercontent.com/emmanuelacheampong0/emmanuelacheampong0/main/assets/motion/neddle.svg" width="100%" alt="Neddle preview — six tries, four to eight letters. Click to play." /></a>
 <h3>Neddle</h3>
 <p><strong>A little word puzzle. Careful letter logic.</strong></p>
-<p>A Wordle-style game with six attempts, feedback, validation and a fresh-word replay.</p>
+<p>A word-guessing game with four-to-eight-letter options, six attempts, feedback, validation and replay.</p>
 <p><strong>Problem:</strong> give fair feedback when letters repeat across a guess.<br /><strong>Solution:</strong> count unmatched letters after exact matches, then evaluate misplaced letters.<br /><strong>Learned:</strong> strings, sequences, iteration, game state, edge cases and incremental integration.</p>
 <p><code>Python</code> <code>JavaScript</code> <code>HTML/CSS</code><br /><strong>Status:</strong> Playable prototype · curated word list</p>
 <a href="https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/neddle/"><img src="https://raw.githubusercontent.com/emmanuelacheampong0/emmanuelacheampong0/main/assets/motion/play.svg" width="170" alt="Play Neddle" /></a>
@@ -350,6 +350,7 @@ I’m open to **software-engineering, product and technology internships; underg
 <p align="center"><a href="https://emmanuelacheampong0.github.io/emmanuelacheampong0/">Visit the companion portfolio ↗</a> · <a href="mailto:emmanuelacheampong816@gmail.com">emmanuelacheampong816@gmail.com</a></p>
 
 <img src="https://raw.githubusercontent.com/emmanuelacheampong0/emmanuelacheampong0/main/assets/motion/footer.svg" width="100%" alt="Building with curiosity. Building with people in mind. Thanks for visiting." />
+
 
 
 

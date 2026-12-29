@@ -1,46 +1,67 @@
 # Games Lab
 
-## Play in your browser
+Small games for learning programming through playable examples, readable rules,
+and tests. Maintained by [Emmanuel Sefah Acheampong](https://github.com/emmanuelacheampong0).
 
-- [Roshambo](roshambo/) — rock, paper, scissors with replayable rounds.
-- [Neddle](neddle/) — choose a 4–8 letter word and solve it in six guesses.
+| Game | What it does | Concepts to explore |
+| --- | --- | --- |
+| [Roshambo](roshambo/) | Rock, paper, scissors with score tracking and replay | Functions, conditionals, random choices, input validation |
+| [Neddle](neddle/) | Guess a four-to-eight-letter word in six attempts | Strings, letter counts, game state, repeated-letter feedback |
 
-Each browser game is a self-contained static HTML page, so GitHub Pages can serve it directly. Cultural symbols and any Akan-language copy in Ghana-inspired work should be reviewed by a fluent speaker before wider publication.
+Both games have a Python terminal edition and a browser edition. They grew from
+personal learning projects and are being developed as examples others can run,
+study, and improve. Feedback and contributions are welcome.
 
-Two beginner-friendly games, built in both Python and the browser.
+## Play in a browser
 
-## Play
+Open `index.html` directly in a browser. No installation, account, API key, or
+internet connection is required. The games do not send guesses or scores to a
+server. Progress lasts only for the current game.
 
-- [Roshambo browser edition](roshambo/index.html)
-- [Neddle browser edition](neddle/index.html)
-- [Games gallery](index.html)
+[Play the published gallery](https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/).
 
-The browser pages are self-contained and use no packages or external images. To play locally, download the repository and open `games/index.html` in a browser.
+## Run the Python editions
 
-## Development note
-
-These portfolio editions were prepared with AI coding assistance from Emmanuel’s course-project descriptions. They are learning prototypes; review the code and compare it with the original assignment before presenting or submitting it as independent work.
-
-## Run the Python versions
-
-```bash
-python3 games/roshambo/roshambo.py
-python3 games/neddle/neddle.py
-```
-
-## Run all Python tests
+Use Python 3.10 or newer. From this directory:
 
 ```bash
-python3 -m unittest discover -s games/roshambo -p 'test_*.py'
-python3 -m unittest discover -s games/neddle -p 'test_*.py'
+python roshambo/roshambo.py
+python neddle/neddle.py
+python neddle/neddle.py --length 8
 ```
 
-The Python versions require Python 3.10 or newer and no third-party packages.
-# Play the games
+No third-party Python packages are required. If your computer uses `python3`,
+substitute that for `python`. When using the portfolio repository, first run
+`cd games`.
 
-The browser versions are published with the profile site:
+## Learn and contribute
 
-- [Play Roshambo](https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/roshambo/)
-- [Play Neddle](https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/neddle/)
+- [Learning guide](docs/learning.md): trace the rules, inspect examples, and try exercises.
+- [Contribution guide](CONTRIBUTING.md): report bugs and check changes.
+- [Roadmap](ROADMAP.md): planned improvements.
+- [Changelog](CHANGELOG.md): changes being prepared for release.
 
-Each folder also includes the Python source, tests, and instructions to run locally.
+## Check the project
+
+```bash
+python -m unittest discover -s roshambo -p 'test_*.py'
+python -m unittest discover -s neddle -p 'test_*.py'
+python scripts/check_project.py
+node --test scripts/browser_rules.test.cjs
+```
+
+Node.js 20 or newer is needed only for JavaScript tests. Checks cover game rules,
+repeated letters, invalid input, supported word lengths, and local page links.
+
+## Current limits
+
+Neddle uses small curated answer lists and accepts any A-Z guess of the selected
+length. It does not check guesses against a dictionary. These games do not have
+accounts, online multiplayer, saved scores, or analytics.
+
+## License
+
+Games Lab code and documentation are available under the [MIT license](LICENSE).
+This license covers this game project; it does not license unrelated portfolio
+artwork, photographs, or other projects. Neddle is an independent learning project
+inspired by word-guessing games and is not affiliated with Wordle or its publisher.
