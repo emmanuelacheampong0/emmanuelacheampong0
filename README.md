@@ -18,6 +18,8 @@ I’m **Emmanuel Sefah Acheampong**, a Computer Science student at **Elon Univer
 
 My interests meet where **software engineering, product management, AI, design, health and finance** meet people. This page is my public laboratory: playable programs, visual stories, product case studies, research proposals, and the questions behind them.
 
+**Open-source project: [Games Lab](games/)** — small Python and browser games for learning programming through playable examples, reusable rules, and automated tests. [Play the games](https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/) · [Contribute](games/CONTRIBUTING.md) · [MIT license](games/LICENSE).
+
 <img src="https://raw.githubusercontent.com/emmanuelacheampong0/emmanuelacheampong0/main/assets/motion/section-philosophy.svg" width="100%" alt="01. Build to understand. Curiosity is a practice." />
 
 ### My philosophy
