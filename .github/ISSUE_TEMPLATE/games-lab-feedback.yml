@@ -1,0 +1,33 @@
+name: Games Lab feedback
+description: Share feedback after trying a game or using the learning guide.
+title: "Games Lab feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try the [published games](https://emmanuelacheampong0.github.io/emmanuelacheampong0/games/) or the Python editions first. Feedback is public, so please avoid sharing personal information.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What did you try?
+      options:
+        - Roshambo — browser
+        - Roshambo — Python
+        - Neddle — browser
+        - Neddle — Python
+        - Learning guide or setup
+        - More than one game
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked well, and what could improve?
+      description: Describe your own experience. Feedback can include confusing instructions, accessibility, gameplay, or a programming concept you practiced.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: If you have an idea for a specific change, describe it here.

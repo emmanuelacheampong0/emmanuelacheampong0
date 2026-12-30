@@ -1,0 +1,33 @@
+name: Games Lab bug report
+description: Report a reproducible problem in a game or its instructions.
+title: "Games Lab bug: "
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game or area
+      options:
+        - Roshambo — Python
+        - Roshambo — browser
+        - Neddle — Python
+        - Neddle — browser
+        - Documentation or setup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the input or guess that caused the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Python version and operating system

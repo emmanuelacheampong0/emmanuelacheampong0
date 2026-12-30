@@ -38,6 +38,8 @@ substitute that for `python`. When using the portfolio repository, first run
 
 - [Learning guide](docs/learning.md): trace the rules, inspect examples, and try exercises.
 - [Contribution guide](CONTRIBUTING.md): report bugs and check changes.
+- [Report a bug](https://github.com/emmanuelacheampong0/emmanuelacheampong0/issues/new?template=games-lab-bug.yml): describe a problem and how to reproduce it.
+- [Share feedback](https://github.com/emmanuelacheampong0/emmanuelacheampong0/issues/new?template=games-lab-feedback.yml): tell us what helped you learn or what could be clearer.
 - [Roadmap](ROADMAP.md): planned improvements.
 - [Changelog](CHANGELOG.md): changes being prepared for release.
 
